@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+  <title id="title">End-to-end architecture of a production AI harness</title>
+  <desc id="desc">A request from a user, API, batch job, evaluation runner, or operator enters the harness. The harness authenticates the principal, assembles authorized context, calls the model, validates the proposal, applies policy and human approval, executes tools, and handles failure. Models, tools, retrieval, memory, and systems of record sit outside the loop. Evaluation, observability, and operations surround every request and every change.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c4a6e"/>
+    </marker>
+    <style>
+      text { font-family: Liberation Sans, Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#f5f7f9"/>
+  <text x="36" y="42" font-size="28" font-weight="700" fill="#1b2430">End-to-end architecture</text>
+  <text x="36" y="68" font-size="15" fill="#4a5562">The model proposes. The harness decides what is seen, what may run, and what is returned.</text>
+
+  <text x="36" y="104" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">1  CALLERS</text>
+
+  <rect x="36" y="116" width="210" height="72" rx="8" fill="#e7f4ee" stroke="#1f6b4a" stroke-width="1.6"/>
+  <text x="50" y="144" font-size="16" font-weight="700" fill="#1b2430">User</text>
+  <text x="50" y="166" font-size="13" fill="#2c3642">Interactive request</text>
+
+  <rect x="266" y="116" width="210" height="72" rx="8" fill="#e7f4ee" stroke="#1f6b4a" stroke-width="1.6"/>
+  <text x="280" y="144" font-size="16" font-weight="700" fill="#1b2430">API caller</text>
+  <text x="280" y="166" font-size="13" fill="#2c3642">Service invocation</text>
+
+  <rect x="496" y="116" width="210" height="72" rx="8" fill="#e7f4ee" stroke="#1f6b4a" stroke-width="1.6"/>
+  <text x="510" y="144" font-size="16" font-weight="700" fill="#1b2430">Batch job</text>
+  <text x="510" y="166" font-size="13" fill="#2c3642">Queued work</text>
+
+  <rect x="726" y="116" width="210" height="72" rx="8" fill="#e7f4ee" stroke="#1f6b4a" stroke-width="1.6"/>
+  <text x="740" y="144" font-size="16" font-weight="700" fill="#1b2430">Eval runner</text>
+  <text x="740" y="166" font-size="13" fill="#2c3642">Fixture or shadow traffic</text>
+
+  <rect x="956" y="116" width="208" height="72" rx="8" fill="#e7f4ee" stroke="#1f6b4a" stroke-width="1.6"/>
+  <text x="970" y="144" font-size="16" font-weight="700" fill="#1b2430">Operator</text>
+  <text x="970" y="166" font-size="13" fill="#2c3642">Kill, pin, or roll back</text>
+
+  <line x1="600" y1="188" x2="600" y2="214" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="612" y="208" font-size="12" fill="#4a5562">request, principal, cancel</text>
+
+  <rect x="24" y="220" width="1152" height="412" rx="12" fill="#eef3f8" stroke="#2c4a6e" stroke-width="2"/>
+  <text x="44" y="248" font-size="13" font-weight="700" fill="#2c4a6e" letter-spacing="0.06em">2  HARNESS  ·  contracts, loop, policy, and failure handling</text>
+
+  <rect x="44" y="264" width="210" height="148" rx="8" fill="#ffffff" stroke="#2c4a6e" stroke-width="1.6"/>
+  <text x="58" y="290" font-size="16" font-weight="700" fill="#1b2430">Ingress</text>
+  <text x="58" y="314" font-size="13" fill="#2c3642">Authenticate principal</text>
+  <text x="58" y="334" font-size="13" fill="#2c3642">Validate request contract</text>
+  <text x="58" y="354" font-size="13" fill="#2c3642">Bind request id and mode</text>
+  <text x="58" y="374" font-size="13" fill="#2c3642">Set latency, token, cost caps</text>
+
+  <rect x="274" y="264" width="220" height="148" rx="8" fill="#ffffff" stroke="#1d6178" stroke-width="1.6"/>
+  <text x="288" y="290" font-size="16" font-weight="700" fill="#1b2430">Context assembler</text>
+  <text x="288" y="314" font-size="13" fill="#2c3642">Authorize sources first</text>
+  <text x="288" y="334" font-size="13" fill="#2c3642">Retrieve with provenance</text>
+  <text x="288" y="354" font-size="13" fill="#2c3642">Compact; pin constraints</text>
+  <text x="288" y="374" font-size="13" fill="#2c3642">Enforce the token budget</text>
+
+  <rect x="514" y="264" width="210" height="148" rx="8" fill="#ffffff" stroke="#5a4a82" stroke-width="1.6"/>
+  <text x="528" y="290" font-size="16" font-weight="700" fill="#1b2430">Loop controller</text>
+  <text x="528" y="314" font-size="13" fill="#2c3642">Call the model</text>
+  <text x="528" y="334" font-size="13" fill="#2c3642">Validate the proposal</text>
+  <text x="528" y="354" font-size="13" fill="#2c3642">Count turns and cost</text>
+  <text x="528" y="374" font-size="13" fill="#2c3642">Stop, continue, or degrade</text>
+
+  <rect x="744" y="264" width="200" height="148" rx="8" fill="#ffffff" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="758" y="290" font-size="16" font-weight="700" fill="#1b2430">Policy engine</text>
+  <text x="758" y="314" font-size="13" fill="#2c3642">Deny by default</text>
+  <text x="758" y="334" font-size="13" fill="#2c3642">Scope to the principal</text>
+  <text x="758" y="354" font-size="13" fill="#2c3642">Allow, deny, or approve</text>
+  <text x="758" y="374" font-size="13" fill="#2c3642">Re-check at execution</text>
+
+  <rect x="964" y="264" width="192" height="148" rx="8" fill="#ffffff" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="978" y="290" font-size="16" font-weight="700" fill="#1b2430">Human approval</text>
+  <text x="978" y="314" font-size="13" fill="#2c3642">Show evidence</text>
+  <text x="978" y="334" font-size="13" fill="#2c3642">Bind the exact payload</text>
+  <text x="978" y="354" font-size="13" fill="#2c3642">Single-use and expiry</text>
+  <text x="978" y="374" font-size="13" fill="#2c3642">No silent auto-approve</text>
+
+  <line x1="254" y1="338" x2="272" y2="338" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="494" y1="338" x2="512" y2="338" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="724" y1="338" x2="742" y2="338" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="944" y1="338" x2="962" y2="338" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="44" y="432" width="270" height="156" rx="8" fill="#ffffff" stroke="#8a5420" stroke-width="1.6"/>
+  <text x="58" y="458" font-size="16" font-weight="700" fill="#1b2430">Tool executor</text>
+  <text x="58" y="482" font-size="13" fill="#2c3642">Validate arguments</text>
+  <text x="58" y="502" font-size="13" fill="#2c3642">Inject harness identifiers</text>
+  <text x="58" y="522" font-size="13" fill="#2c3642">Sandbox and least privilege</text>
+  <text x="58" y="542" font-size="13" fill="#2c3642">Idempotency key from harness</text>
+  <text x="58" y="562" font-size="13" fill="#2c3642">Record downstream confirmation</text>
+
+  <rect x="334" y="432" width="270" height="156" rx="8" fill="#ffffff" stroke="#3d4c5c" stroke-width="1.6"/>
+  <text x="348" y="458" font-size="16" font-weight="700" fill="#1b2430">Failure handling</text>
+  <text x="348" y="482" font-size="13" fill="#2c3642">Timeout on every call</text>
+  <text x="348" y="502" font-size="13" fill="#2c3642">Retry only transient errors</text>
+  <text x="348" y="522" font-size="13" fill="#2c3642">Unknown write: reconcile</text>
+  <text x="348" y="542" font-size="13" fill="#2c3642">Honor cancel and deadline</text>
+  <text x="348" y="562" font-size="13" fill="#2c3642">Labeled safe degradation</text>
+
+  <rect x="624" y="432" width="260" height="156" rx="8" fill="#ffffff" stroke="#1d6178" stroke-width="1.6"/>
+  <text x="638" y="458" font-size="16" font-weight="700" fill="#1b2430">Response path</text>
+  <text x="638" y="482" font-size="13" fill="#2c3642">Filter fields for the principal</text>
+  <text x="638" y="502" font-size="13" fill="#2c3642">Treat model output as untrusted</text>
+  <text x="638" y="522" font-size="13" fill="#2c3642">Label partial or degraded results</text>
+  <text x="638" y="542" font-size="13" fill="#2c3642">Success, refusal, or handoff</text>
+  <text x="638" y="562" font-size="13" fill="#2c3642">Record the stop reason</text>
+
+  <rect x="904" y="432" width="252" height="156" rx="8" fill="#ffffff" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="918" y="458" font-size="16" font-weight="700" fill="#1b2430">Trace writer</text>
+  <text x="918" y="482" font-size="13" fill="#2c3642">Versions and context manifest</text>
+  <text x="918" y="502" font-size="13" fill="#2c3642">Turns, tools, and approvals</text>
+  <text x="918" y="522" font-size="13" fill="#2c3642">Budgets, retries, degradation</text>
+  <text x="918" y="542" font-size="13" fill="#2c3642">Redact secrets</text>
+  <text x="918" y="562" font-size="13" fill="#2c3642">Append-only action audit</text>
+
+  <text x="44" y="612" font-size="12" fill="#4a5562">Tool results re-enter context as untrusted input. Stop conditions live in harness code.</text>
+
+  <line x1="600" y1="632" x2="600" y2="656" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="612" y="650" font-size="12" fill="#4a5562">calls under contract</text>
+
+  <text x="36" y="680" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">3  DEPENDENCIES  ·  outside the model, behind harness checks</text>
+
+  <rect x="36" y="692" width="270" height="112" rx="8" fill="#eee8f6" stroke="#5a4a82" stroke-width="1.6"/>
+  <text x="50" y="718" font-size="16" font-weight="700" fill="#1b2430">Model providers</text>
+  <text x="50" y="742" font-size="13" fill="#2c3642">Context and tool schemas in</text>
+  <text x="50" y="762" font-size="13" fill="#2c3642">Tokens or a tool proposal out</text>
+  <text x="50" y="782" font-size="13" fill="#2c3642">Timeout and pinned route</text>
+
+  <rect x="326" y="692" width="270" height="112" rx="8" fill="#f8eee4" stroke="#8a5420" stroke-width="1.6"/>
+  <text x="340" y="718" font-size="16" font-weight="700" fill="#1b2430">Tools and sandboxes</text>
+  <text x="340" y="742" font-size="13" fill="#2c3642">Reads, writes, and messages</text>
+  <text x="340" y="762" font-size="13" fill="#2c3642">Allowlisted destinations</text>
+  <text x="340" y="782" font-size="13" fill="#2c3642">Typed success or failure</text>
+
+  <rect x="616" y="692" width="270" height="112" rx="8" fill="#e4f1f5" stroke="#1d6178" stroke-width="1.6"/>
+  <text x="630" y="718" font-size="16" font-weight="700" fill="#1b2430">Retrieval and memory</text>
+  <text x="630" y="742" font-size="13" fill="#2c3642">Indexes filtered by tenant</text>
+  <text x="630" y="762" font-size="13" fill="#2c3642">Session notes and summaries</text>
+  <text x="630" y="782" font-size="13" fill="#2c3642">A cache of claims, not a ledger</text>
+
+  <rect x="906" y="692" width="258" height="112" rx="8" fill="#eef1f4" stroke="#3d4c5c" stroke-width="1.6"/>
+  <text x="920" y="718" font-size="16" font-weight="700" fill="#1b2430">Systems of record</text>
+  <text x="920" y="742" font-size="13" fill="#2c3642">Orders, entitlements, cases</text>
+  <text x="920" y="762" font-size="13" fill="#2c3642">Fresh read at decision time</text>
+  <text x="920" y="782" font-size="13" fill="#2c3642">Confirmation of side effects</text>
+
+  <text x="36" y="836" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">4  SURROUNDING CONTROLS  ·  every request and every change</text>
+
+  <rect x="36" y="848" width="360" height="124" rx="8" fill="#eef3e8" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="50" y="874" font-size="16" font-weight="700" fill="#1b2430">Evaluation</text>
+  <text x="50" y="898" font-size="13" fill="#2c3642">Contract tests and golden sets</text>
+  <text x="50" y="918" font-size="13" fill="#2c3642">Safety cases block release</text>
+  <text x="50" y="938" font-size="13" fill="#2c3642">Shadow, canary, holdout review</text>
+  <text x="50" y="958" font-size="13" fill="#2c3642">Gates pin harness, prompt, model, tools</text>
+
+  <rect x="416" y="848" width="360" height="124" rx="8" fill="#eef1f4" stroke="#3d4c5c" stroke-width="1.6"/>
+  <text x="430" y="874" font-size="16" font-weight="700" fill="#1b2430">Observability</text>
+  <text x="430" y="898" font-size="13" fill="#2c3642">Trace: the path of one request</text>
+  <text x="430" y="918" font-size="13" fill="#2c3642">Metrics: the shape of the fleet</text>
+  <text x="430" y="938" font-size="13" fill="#2c3642">Logs: discrete events</text>
+  <text x="430" y="958" font-size="13" fill="#2c3642">Retention matches data sensitivity</text>
+
+  <rect x="796" y="848" width="368" height="124" rx="8" fill="#f8e8ee" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="810" y="874" font-size="16" font-weight="700" fill="#1b2430">Operations</text>
+  <text x="810" y="898" font-size="13" fill="#2c3642">Disable a tool or model route</text>
+  <text x="810" y="918" font-size="13" fill="#2c3642">Roll back prompt, model, harness, tool</text>
+  <text x="810" y="938" font-size="13" fill="#2c3642">Reconcile unknown side effects</text>
+  <text x="810" y="958" font-size="13" fill="#2c3642">Add an incident fixture before close</text>
+</svg>

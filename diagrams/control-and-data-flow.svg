@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Control, data, audit, and telemetry flow in a production AI harness</title>
+  <desc id="desc">Control stays in the harness: budgets, stop conditions, authorization, and approval. Data moves as authorized context, model proposals, tool results, and user-visible output. Retrieved documents and tool results re-enter as untrusted input. Audit records and telemetry leave every hop so operators can reconstruct versions, policy decisions, and side effects.</desc>
+  <defs>
+    <marker id="ctrl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c4a6e"/>
+    </marker>
+    <marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d6178"/>
+    </marker>
+    <marker id="tel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a5420"/>
+    </marker>
+    <style>
+      text { font-family: Liberation Sans, Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1080" fill="#f5f7f9"/>
+  <text x="36" y="42" font-size="28" font-weight="700" fill="#1b2430">Control and data flow</text>
+  <text x="36" y="68" font-size="15" fill="#4a5562">What moves between components: control, payload data, audit records, and telemetry.</text>
+
+  <rect x="36" y="86" width="1128" height="56" rx="8" fill="#ffffff" stroke="#c5cdd6" stroke-width="1.4"/>
+  <line x1="56" y1="114" x2="116" y2="114" stroke="#2c4a6e" stroke-width="2.4" marker-end="url(#ctrl)"/>
+  <text x="128" y="119" font-size="13" fill="#1b2430">Control: budgets, allow or deny, stop, approval</text>
+  <line x1="500" y1="114" x2="560" y2="114" stroke="#1d6178" stroke-width="2.4" marker-end="url(#data)"/>
+  <text x="572" y="119" font-size="13" fill="#1b2430">Data: context, proposals, tool I/O, answers</text>
+  <line x1="900" y1="114" x2="960" y2="114" stroke="#8a5420" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#tel)"/>
+  <text x="972" y="119" font-size="13" fill="#1b2430">Audit and telemetry</text>
+
+  <text x="36" y="174" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">REQUEST PATH</text>
+
+  <rect x="36" y="186" width="250" height="120" rx="8" fill="#e7f4ee" stroke="#1f6b4a" stroke-width="1.6"/>
+  <text x="50" y="212" font-size="16" font-weight="700" fill="#1b2430">Caller</text>
+  <text x="50" y="236" font-size="13" fill="#2c3642">Sends request and principal</text>
+  <text x="50" y="256" font-size="13" fill="#2c3642">May send a cancel signal</text>
+  <text x="50" y="276" font-size="13" fill="#2c3642">Receives a labeled result</text>
+
+  <rect x="326" y="186" width="270" height="120" rx="8" fill="#eef3f8" stroke="#2c4a6e" stroke-width="1.6"/>
+  <text x="340" y="212" font-size="16" font-weight="700" fill="#1b2430">Harness loop</text>
+  <text x="340" y="236" font-size="13" fill="#2c3642">Owns stop conditions</text>
+  <text x="340" y="256" font-size="13" fill="#2c3642">Passes the remaining deadline</text>
+  <text x="340" y="276" font-size="13" fill="#2c3642">Does not treat the model as authority</text>
+
+  <rect x="636" y="186" width="260" height="120" rx="8" fill="#e4f1f5" stroke="#1d6178" stroke-width="1.6"/>
+  <text x="650" y="212" font-size="16" font-weight="700" fill="#1b2430">Context assembler</text>
+  <text x="650" y="236" font-size="13" fill="#2c3642">Builds an authorized view</text>
+  <text x="650" y="256" font-size="13" fill="#2c3642">Attaches provenance</text>
+  <text x="650" y="276" font-size="13" fill="#2c3642">Writes the include/exclude manifest</text>
+
+  <rect x="936" y="186" width="228" height="120" rx="8" fill="#e4f1f5" stroke="#1d6178" stroke-width="1.6"/>
+  <text x="950" y="212" font-size="16" font-weight="700" fill="#1b2430">Stores</text>
+  <text x="950" y="236" font-size="13" fill="#2c3642">Tenant-filtered retrieval</text>
+  <text x="950" y="256" font-size="13" fill="#2c3642">Memory is a cache of claims</text>
+  <text x="950" y="276" font-size="13" fill="#2c3642">Systems of record win</text>
+
+  <line x1="286" y1="246" x2="324" y2="246" stroke="#1d6178" stroke-width="2.2" marker-end="url(#data)"/>
+  <line x1="596" y1="246" x2="634" y2="246" stroke="#2c4a6e" stroke-width="2.2" marker-end="url(#ctrl)"/>
+  <line x1="896" y1="246" x2="934" y2="246" stroke="#1d6178" stroke-width="2.2" marker-end="url(#data)"/>
+
+  <text x="36" y="338" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">MODEL, POLICY, AND ACTION PATH</text>
+
+  <rect x="36" y="350" width="250" height="128" rx="8" fill="#eee8f6" stroke="#5a4a82" stroke-width="1.6"/>
+  <text x="50" y="376" font-size="16" font-weight="700" fill="#1b2430">Model</text>
+  <text x="50" y="400" font-size="13" fill="#2c3642">Receives assembled context</text>
+  <text x="50" y="420" font-size="13" fill="#2c3642">Returns text or a tool proposal</text>
+  <text x="50" y="440" font-size="13" fill="#2c3642">Does not authorize actions</text>
+
+  <rect x="326" y="350" width="270" height="128" rx="8" fill="#f8e8ee" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="340" y="376" font-size="16" font-weight="700" fill="#1b2430">Policy and approval</text>
+  <text x="340" y="400" font-size="13" fill="#2c3642">Checks principal, resource, action</text>
+  <text x="340" y="420" font-size="13" fill="#2c3642">Human approval binds the payload</text>
+  <text x="340" y="440" font-size="13" fill="#2c3642">Returns a decision and reason code</text>
+
+  <rect x="636" y="350" width="260" height="128" rx="8" fill="#f8eee4" stroke="#8a5420" stroke-width="1.6"/>
+  <text x="650" y="376" font-size="16" font-weight="700" fill="#1b2430">Tool executor</text>
+  <text x="650" y="400" font-size="13" fill="#2c3642">Receives validated arguments</text>
+  <text x="650" y="420" font-size="13" fill="#2c3642">Applies idempotency and sandbox</text>
+  <text x="650" y="440" font-size="13" fill="#2c3642">Waits for downstream confirmation</text>
+
+  <rect x="936" y="350" width="228" height="128" rx="8" fill="#f8eee4" stroke="#8a5420" stroke-width="1.6"/>
+  <text x="950" y="376" font-size="16" font-weight="700" fill="#1b2430">Downstream</text>
+  <text x="950" y="400" font-size="13" fill="#2c3642">Performs the read or write</text>
+  <text x="950" y="420" font-size="13" fill="#2c3642">Timeout leaves a write unknown</text>
+  <text x="950" y="440" font-size="13" fill="#2c3642">Confirmation is the proof</text>
+
+  <line x1="286" y1="414" x2="324" y2="414" stroke="#1d6178" stroke-width="2.2" marker-end="url(#data)"/>
+  <line x1="596" y1="414" x2="634" y2="414" stroke="#2c4a6e" stroke-width="2.2" marker-end="url(#ctrl)"/>
+  <line x1="896" y1="414" x2="934" y2="414" stroke="#1d6178" stroke-width="2.2" marker-end="url(#data)"/>
+
+  <text x="36" y="510" font-size="13" fill="#4a5562">Context data goes from the assembler to the model. A tool result returns to the assembler as untrusted input, after validation, truncation, and secret filtering.</text>
+  <text x="36" y="532" font-size="13" fill="#4a5562">The response filter returns only fields the principal may see. Partial and degraded answers are labeled before they leave the harness.</text>
+
+  <text x="36" y="566" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">AUDIT, TELEMETRY, AND EVALUATION</text>
+
+  <rect x="36" y="578" width="270" height="128" rx="8" fill="#eef1f4" stroke="#3d4c5c" stroke-width="1.6"/>
+  <text x="50" y="604" font-size="16" font-weight="700" fill="#1b2430">Audit log</text>
+  <text x="50" y="628" font-size="13" fill="#2c3642">Who acted, with which arguments</text>
+  <text x="50" y="648" font-size="13" fill="#2c3642">Policy decision and human approval</text>
+  <text x="50" y="668" font-size="13" fill="#2c3642">Idempotency key and confirmation</text>
+  <text x="50" y="688" font-size="13" fill="#2c3642">Append-only; secrets redacted</text>
+
+  <rect x="326" y="578" width="280" height="128" rx="8" fill="#eef1f4" stroke="#3d4c5c" stroke-width="1.6"/>
+  <text x="340" y="604" font-size="16" font-weight="700" fill="#1b2430">Traces, metrics, logs</text>
+  <text x="340" y="628" font-size="13" fill="#2c3642">Trace: one request path</text>
+  <text x="340" y="648" font-size="13" fill="#2c3642">Metrics: fleet rates and budgets</text>
+  <text x="340" y="668" font-size="13" fill="#2c3642">Logs: discrete events</text>
+  <text x="340" y="688" font-size="13" fill="#2c3642">Retention and access control apply</text>
+
+  <rect x="626" y="578" width="270" height="128" rx="8" fill="#eef3e8" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="640" y="604" font-size="16" font-weight="700" fill="#1b2430">Evaluation</text>
+  <text x="640" y="628" font-size="13" fill="#2c3642">Reads fixtures and filtered traces</text>
+  <text x="640" y="648" font-size="13" fill="#2c3642">Gates pin component versions</text>
+  <text x="640" y="668" font-size="13" fill="#2c3642">A safety failure blocks release</text>
+  <text x="640" y="688" font-size="13" fill="#2c3642">Eval credentials cannot write production</text>
+
+  <rect x="916" y="578" width="248" height="128" rx="8" fill="#eef3f8" stroke="#2c4a6e" stroke-width="1.6"/>
+  <text x="930" y="604" font-size="16" font-weight="700" fill="#1b2430">Operations</text>
+  <text x="930" y="628" font-size="13" fill="#2c3642">Uses traces by request id</text>
+  <text x="930" y="648" font-size="13" fill="#2c3642">Disables a tool or route</text>
+  <text x="930" y="668" font-size="13" fill="#2c3642">Rolls back pinned versions</text>
+  <text x="930" y="688" font-size="13" fill="#2c3642">Reconciles unknown writes</text>
+
+  <line x1="306" y1="642" x2="324" y2="642" stroke="#8a5420" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#tel)"/>
+  <line x1="606" y1="642" x2="624" y2="642" stroke="#8a5420" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#tel)"/>
+  <line x1="896" y1="642" x2="914" y2="642" stroke="#2c4a6e" stroke-width="2.2" marker-end="url(#ctrl)"/>
+
+  <rect x="36" y="730" width="1128" height="318" rx="8" fill="#ffffff" stroke="#c5cdd6" stroke-width="1.4"/>
+  <text x="56" y="760" font-size="16" font-weight="700" fill="#1b2430">Named flows</text>
+
+  <text x="56" y="792" font-size="14" font-weight="700" fill="#2c4a6e">Control</text>
+  <text x="56" y="814" font-size="13" fill="#2c3642">Caller to harness: start, cancel. Harness to assembler: build this turn. Harness to model: call within the remaining deadline.</text>
+  <text x="56" y="834" font-size="13" fill="#2c3642">Policy to executor: allow, deny, or wait for approval. Evaluation to release: promote or block a pinned change. Operations to runtime: disable, pin, roll back.</text>
+
+  <text x="56" y="866" font-size="14" font-weight="700" fill="#1d6178">Data</text>
+  <text x="56" y="888" font-size="13" fill="#2c3642">Caller to harness: request payload. Stores to assembler: authorized chunks, memory notes, and system-of-record reads, each with provenance.</text>
+  <text x="56" y="908" font-size="13" fill="#2c3642">Assembler to model: the context bundle. Model to policy: a proposal. Executor to downstream: validated arguments. Downstream to executor: confirmation or typed failure.</text>
+  <text x="56" y="928" font-size="13" fill="#2c3642">Executor to assembler: filtered tool output. Harness to caller: success, partial, degraded, refusal, or handoff.</text>
+
+  <text x="56" y="960" font-size="14" font-weight="700" fill="#8a5420">Audit and telemetry</text>
+  <text x="56" y="982" font-size="13" fill="#2c3642">Every hop writes a trace event: versions, manifest, timings, policy decision, approval, idempotency key, and stop reason. Tool actions also write an audit record.</text>
+  <text x="56" y="1002" font-size="13" fill="#2c3642">Evaluation reads filtered traces and fixtures. It does not sit on the live request’s authority path. Logs are not a second unrestricted context store.</text>
+  <text x="56" y="1022" font-size="13" fill="#2c3642">Retrieved text, tool output, and model prose can inform a proposal. They cannot grant a tool, skip a check, or become control.</text>
+</svg>

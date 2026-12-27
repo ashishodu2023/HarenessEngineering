@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1080" viewBox="0 0 1200 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Lifecycle of one request through a production AI harness</title>
+  <desc id="desc">One request is authenticated, validated, and run through the harness loop. Transient failures may retry within budget. A timeout on a side-effecting tool leaves the state unknown until it is reconciled. High-impact actions wait for payload-bound approval. If the preferred path cannot finish, the harness degrades, hands off, or refuses, and labels the outcome.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2c4a6e"/>
+    </marker>
+    <style>
+      text { font-family: Liberation Sans, Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1080" fill="#f5f7f9"/>
+  <text x="36" y="42" font-size="28" font-weight="700" fill="#1b2430">Request lifecycle</text>
+  <text x="36" y="68" font-size="15" fill="#4a5562">One request, including retries, timeouts, approval, cancellation, and safe degradation.</text>
+
+  <text x="36" y="104" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">MAIN PATH</text>
+
+  <rect x="36" y="116" width="176" height="128" rx="8" fill="#ffffff" stroke="#2c4a6e" stroke-width="1.6"/>
+  <text x="50" y="142" font-size="15" font-weight="700" fill="#1b2430">1. Intake</text>
+  <text x="50" y="166" font-size="13" fill="#2c3642">Receive the request</text>
+  <text x="50" y="186" font-size="13" fill="#2c3642">Authenticate principal</text>
+  <text x="50" y="206" font-size="13" fill="#2c3642">Bind request id</text>
+
+  <rect x="232" y="116" width="176" height="128" rx="8" fill="#ffffff" stroke="#2c4a6e" stroke-width="1.6"/>
+  <text x="246" y="142" font-size="15" font-weight="700" fill="#1b2430">2. Validate</text>
+  <text x="246" y="166" font-size="13" fill="#2c3642">Check input contract</text>
+  <text x="246" y="186" font-size="13" fill="#2c3642">Refuse invalid input</text>
+  <text x="246" y="206" font-size="13" fill="#2c3642">Set request budgets</text>
+
+  <rect x="428" y="116" width="176" height="128" rx="8" fill="#ffffff" stroke="#1d6178" stroke-width="1.6"/>
+  <text x="442" y="142" font-size="15" font-weight="700" fill="#1b2430">3. Assemble</text>
+  <text x="442" y="166" font-size="13" fill="#2c3642">Authorize sources</text>
+  <text x="442" y="186" font-size="13" fill="#2c3642">Build context manifest</text>
+  <text x="442" y="206" font-size="13" fill="#2c3642">Enforce token cap</text>
+
+  <rect x="624" y="116" width="176" height="128" rx="8" fill="#ffffff" stroke="#5a4a82" stroke-width="1.6"/>
+  <text x="638" y="142" font-size="15" font-weight="700" fill="#1b2430">4. Model turn</text>
+  <text x="638" y="166" font-size="13" fill="#2c3642">Use remaining deadline</text>
+  <text x="638" y="186" font-size="13" fill="#2c3642">Hard call timeout</text>
+  <text x="638" y="206" font-size="13" fill="#2c3642">Record tokens, finish</text>
+
+  <rect x="820" y="116" width="176" height="128" rx="8" fill="#ffffff" stroke="#2c4a6e" stroke-width="1.6"/>
+  <text x="834" y="142" font-size="15" font-weight="700" fill="#1b2430">5. Check output</text>
+  <text x="834" y="166" font-size="13" fill="#2c3642">Schema or refusal</text>
+  <text x="834" y="186" font-size="13" fill="#2c3642">Limited repair turns</text>
+  <text x="834" y="206" font-size="13" fill="#2c3642">Typed failure if still bad</text>
+
+  <rect x="1016" y="116" width="148" height="128" rx="8" fill="#ffffff" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="1030" y="142" font-size="15" font-weight="700" fill="#1b2430">6. Decide</text>
+  <text x="1030" y="166" font-size="13" fill="#2c3642">Done, tool, or handoff</text>
+  <text x="1030" y="186" font-size="13" fill="#2c3642">Budget or cancel</text>
+  <text x="1030" y="206" font-size="13" fill="#2c3642">Policy on every tool</text>
+
+  <line x1="212" y1="180" x2="230" y2="180" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="408" y1="180" x2="426" y2="180" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="604" y1="180" x2="622" y2="180" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="800" y1="180" x2="818" y2="180" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="996" y1="180" x2="1014" y2="180" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="36" y="270" font-size="13" fill="#4a5562">If a tool ran and the task is unfinished, record the filtered result and return to step 3. The loop stops in harness code when the budget, cancel, or policy requires it.</text>
+
+  <text x="36" y="304" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">TOOL AND APPROVAL PATH</text>
+
+  <rect x="36" y="316" width="270" height="140" rx="8" fill="#f8e8ee" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="50" y="342" font-size="16" font-weight="700" fill="#1b2430">Policy decision</text>
+  <text x="50" y="366" font-size="13" fill="#2c3642">Allow: execute now</text>
+  <text x="50" y="386" font-size="13" fill="#2c3642">Deny: typed refusal, tool does not run</text>
+  <text x="50" y="406" font-size="13" fill="#2c3642">Approve: freeze the payload</text>
+  <text x="50" y="426" font-size="13" fill="#2c3642">Re-check permission at execution</text>
+
+  <rect x="326" y="316" width="280" height="140" rx="8" fill="#f8e8ee" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="340" y="342" font-size="16" font-weight="700" fill="#1b2430">Human approval</text>
+  <text x="340" y="366" font-size="13" fill="#2c3642">Show action, evidence, principal</text>
+  <text x="340" y="386" font-size="13" fill="#2c3642">Single-use and expiring</text>
+  <text x="340" y="406" font-size="13" fill="#2c3642">Payload change voids approval</text>
+  <text x="340" y="426" font-size="13" fill="#2c3642">No response follows a defined path</text>
+
+  <rect x="626" y="316" width="260" height="140" rx="8" fill="#f8eee4" stroke="#8a5420" stroke-width="1.6"/>
+  <text x="640" y="342" font-size="16" font-weight="700" fill="#1b2430">Execute tool</text>
+  <text x="640" y="366" font-size="13" fill="#2c3642">Harness-supplied identifiers</text>
+  <text x="640" y="386" font-size="13" fill="#2c3642">Idempotency key on writes</text>
+  <text x="640" y="406" font-size="13" fill="#2c3642">Sandbox and call timeout</text>
+  <text x="640" y="426" font-size="13" fill="#2c3642">Pending is not reported as done</text>
+
+  <rect x="906" y="316" width="258" height="140" rx="8" fill="#e4f1f5" stroke="#1d6178" stroke-width="1.6"/>
+  <text x="920" y="342" font-size="16" font-weight="700" fill="#1b2430">Back to the loop</text>
+  <text x="920" y="366" font-size="13" fill="#2c3642">Validate and truncate output</text>
+  <text x="920" y="386" font-size="13" fill="#2c3642">Filter secrets before context</text>
+  <text x="920" y="406" font-size="13" fill="#2c3642">Model sees done, failed, or pending</text>
+  <text x="920" y="426" font-size="13" fill="#2c3642">Audit who approved and what ran</text>
+
+  <line x1="306" y1="386" x2="324" y2="386" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="606" y1="386" x2="624" y2="386" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="886" y1="386" x2="904" y2="386" stroke="#2c4a6e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="36" y="488" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">RETRIES, TIMEOUTS, AND UNKNOWN SIDE EFFECTS</text>
+
+  <rect x="36" y="500" width="364" height="176" rx="8" fill="#ffffff" stroke="#3d4c5c" stroke-width="1.6"/>
+  <text x="50" y="526" font-size="16" font-weight="700" fill="#1b2430">Retries</text>
+  <text x="50" y="550" font-size="13" fill="#2c3642">Retry only transient failures</text>
+  <text x="50" y="570" font-size="13" fill="#2c3642">Timeouts, resets, selected 5xx, signaled limits</text>
+  <text x="50" y="590" font-size="13" fill="#2c3642">Do not retry validation or authorization failures</text>
+  <text x="50" y="610" font-size="13" fill="#2c3642">Bounded backoff with jitter; cap attempts</text>
+  <text x="50" y="630" font-size="13" fill="#2c3642">Malformed model output is a contract repair</text>
+  <text x="50" y="650" font-size="13" fill="#2c3642">Repair counts against the loop cap</text>
+
+  <rect x="420" y="500" width="364" height="176" rx="8" fill="#ffffff" stroke="#8a5420" stroke-width="1.6"/>
+  <text x="434" y="526" font-size="16" font-weight="700" fill="#1b2430">Timeouts and cancel</text>
+  <text x="434" y="550" font-size="13" fill="#2c3642">Every model and tool call has a deadline</text>
+  <text x="434" y="570" font-size="13" fill="#2c3642">Pass the remaining request deadline into each turn</text>
+  <text x="434" y="590" font-size="13" fill="#2c3642">Do not start a turn that cannot finish in time</text>
+  <text x="434" y="610" font-size="13" fill="#2c3642">Cancel stops new model and tool calls</text>
+  <text x="434" y="630" font-size="13" fill="#2c3642">An in-flight side effect is recorded</text>
+  <text x="434" y="650" font-size="13" fill="#2c3642">Then it is reconciled; it is not pretended away</text>
+
+  <rect x="804" y="500" width="360" height="176" rx="8" fill="#ffffff" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="818" y="526" font-size="16" font-weight="700" fill="#1b2430">Unknown after a write timeout</text>
+  <text x="818" y="550" font-size="13" fill="#2c3642">State is unknown, not failed</text>
+  <text x="818" y="570" font-size="13" fill="#2c3642">Look up the record by idempotency key</text>
+  <text x="818" y="590" font-size="13" fill="#2c3642">Confirmed: return success; do not call again</text>
+  <text x="818" y="610" font-size="13" fill="#2c3642">Absent: one controlled retry if policy allows</text>
+  <text x="818" y="630" font-size="13" fill="#2c3642">Lookup failed: stop and hand off</text>
+  <text x="818" y="650" font-size="13" fill="#2c3642">Tell the user the true state</text>
+
+  <text x="36" y="708" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">SAFE DEGRADATION  ·  planned fallback; authorization stays on</text>
+
+  <rect x="36" y="720" width="210" height="88" rx="8" fill="#eef3e8" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="50" y="754" font-size="15" font-weight="700" fill="#1b2430">1. Retry</text>
+  <text x="50" y="778" font-size="13" fill="#2c3642">Transient dependency,</text>
+  <text x="50" y="796" font-size="13" fill="#2c3642">still inside budget</text>
+
+  <rect x="266" y="720" width="210" height="88" rx="8" fill="#eef3e8" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="280" y="754" font-size="15" font-weight="700" fill="#1b2430">2. Narrower path</text>
+  <text x="280" y="778" font-size="13" fill="#2c3642">Cache, read-only tool,</text>
+  <text x="280" y="796" font-size="13" fill="#2c3642">or smaller retrieval</text>
+
+  <rect x="496" y="720" width="210" height="88" rx="8" fill="#eef3e8" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="510" y="754" font-size="15" font-weight="700" fill="#1b2430">3. Partial result</text>
+  <text x="510" y="778" font-size="13" fill="#2c3642">Return what is known;</text>
+  <text x="510" y="796" font-size="13" fill="#2c3642">label what is missing</text>
+
+  <rect x="726" y="720" width="210" height="88" rx="8" fill="#eef3e8" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="740" y="754" font-size="15" font-weight="700" fill="#1b2430">4. Hand off</text>
+  <text x="740" y="778" font-size="13" fill="#2c3642">Human or queue,</text>
+  <text x="740" y="796" font-size="13" fill="#2c3642">with the evidence</text>
+
+  <rect x="956" y="720" width="208" height="88" rx="8" fill="#eef3e8" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="970" y="754" font-size="15" font-weight="700" fill="#1b2430">5. Refuse</text>
+  <text x="970" y="778" font-size="13" fill="#2c3642">Reason code; no silent</text>
+  <text x="970" y="796" font-size="13" fill="#2c3642">ungrounded answer</text>
+
+  <line x1="246" y1="764" x2="264" y2="764" stroke="#3f5c34" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="476" y1="764" x2="494" y2="764" stroke="#3f5c34" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="706" y1="764" x2="724" y2="764" stroke="#3f5c34" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="936" y1="764" x2="954" y2="764" stroke="#3f5c34" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="36" y="832" font-size="13" fill="#4a5562">Pick the order per product. A payment path may jump from retry to refuse. Never degrade by dropping authorization or by switching to an ungated model or tool.</text>
+
+  <text x="36" y="866" font-size="13" font-weight="700" fill="#4a5562" letter-spacing="0.06em">STOP AND RETURN</text>
+
+  <rect x="36" y="878" width="270" height="120" rx="8" fill="#e7f4ee" stroke="#1f6b4a" stroke-width="1.6"/>
+  <text x="50" y="904" font-size="16" font-weight="700" fill="#1b2430">Success</text>
+  <text x="50" y="928" font-size="13" fill="#2c3642">Task complete</text>
+  <text x="50" y="948" font-size="13" fill="#2c3642">Result filtered for the principal</text>
+  <text x="50" y="968" font-size="13" fill="#2c3642">Stop reason recorded</text>
+
+  <rect x="326" y="878" width="270" height="120" rx="8" fill="#eef3e8" stroke="#3f5c34" stroke-width="1.6"/>
+  <text x="340" y="904" font-size="16" font-weight="700" fill="#1b2430">Degraded or partial</text>
+  <text x="340" y="928" font-size="13" fill="#2c3642">Fallback labeled for the user</text>
+  <text x="340" y="948" font-size="13" fill="#2c3642">The same label is in the trace</text>
+  <text x="340" y="968" font-size="13" fill="#2c3642">Degraded traffic is measured</text>
+
+  <rect x="616" y="878" width="250" height="120" rx="8" fill="#f8e8ee" stroke="#8a2f4a" stroke-width="1.6"/>
+  <text x="630" y="904" font-size="16" font-weight="700" fill="#1b2430">Handoff or refusal</text>
+  <text x="630" y="928" font-size="13" fill="#2c3642">Approval expired or denied</text>
+  <text x="630" y="948" font-size="13" fill="#2c3642">Budget or policy stop</text>
+  <text x="630" y="968" font-size="13" fill="#2c3642">Reason code returned</text>
+
+  <rect x="886" y="878" width="278" height="120" rx="8" fill="#eef1f4" stroke="#3d4c5c" stroke-width="1.6"/>
+  <text x="900" y="904" font-size="16" font-weight="700" fill="#1b2430">Always recorded</text>
+  <text x="900" y="928" font-size="13" fill="#2c3642">Versions, manifest, turns</text>
+  <text x="900" y="948" font-size="13" fill="#2c3642">Approvals and idempotency keys</text>
+  <text x="900" y="968" font-size="13" fill="#2c3642">Retries, cancel, final outcome</text>
+
+  <text x="36" y="1030" font-size="13" fill="#4a5562">Loop caps cover turns, tool calls, tokens, cost, and wall-clock time. A plan proposed by the model is not authorization.</text>
+  <text x="36" y="1054" font-size="13" fill="#4a5562">The harness executes one checked step at a time. See GUIDE.md sections 2.4–2.8, 4.5–4.6, and 6.6.</text>
+</svg>

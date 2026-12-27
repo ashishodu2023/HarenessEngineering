@@ -4,7 +4,7 @@
 
 **What this is.** A working guide to the runtime around the model: the harness. It covers design, context and memory, tools, evaluation, operations, security, and team practice. It ends with a production readiness checklist you can apply before launch.
 
-**How to use it.** Read sections 1 and 2 once to establish the vocabulary. Use the later sections as design reviews. Apply the decision rules and worked examples when a change touches more than one boundary. Run the checklist before any launch or material behavior change.
+**How to use it.** Read sections 1 and 2 once to establish the vocabulary, and use the end-to-end architecture diagrams as the map of the runtime. Use the later sections as design reviews. Apply the decision rules and worked examples when a change touches more than one boundary. Run the checklist before any launch or material behavior change.
 
 This guide does not rank vendors, quote unpublished benchmarks, or treat any one product as the definition of a harness. Where a practice depends on a public specification or a published risk taxonomy, the source is named. Where practice is contested or depends on a vendor, that is stated.
 
@@ -13,6 +13,7 @@ This guide does not rank vendors, quote unpublished benchmarks, or treat any one
 ## Table of contents
 
 1. [What a harness is](#1-what-a-harness-is)
+- [End-to-end architecture](#end-to-end-architecture)
 2. [System design](#2-system-design)
 3. [Context and memory engineering](#3-context-and-memory-engineering)
 4. [Tool and action design](#4-tool-and-action-design)
@@ -97,6 +98,30 @@ Define these once; later sections use them without redefinition.
 - **Provenance.** A record of where a piece of context came from, when it was obtained, and under what access rights.
 - **Idempotency.** The property that repeating the same operation has the same external effect as performing it once.
 - **Safe degradation.** A deliberate fallback to a narrower, slower, or more manual behavior when the preferred path cannot run within policy.
+
+---
+
+## End-to-end architecture
+
+The diagrams in this section are the map of a production harness. They are not a vendor topology. Later sections specify the contracts, checks, and failure rules behind each box.
+
+### Full harness
+
+![End-to-end architecture of a production AI harness](diagrams/end-to-end-architecture.svg)
+
+A request enters from a user, API caller, batch job, evaluation runner, or operator. The harness authenticates the principal, validates the contract, and runs the control loop: assemble authorized context, call the model, validate the proposal, apply policy, and execute a tool only when it is allowed. Models, tools, retrieval, memory, and systems of record sit outside that loop and are reached only under harness contracts. Evaluation, observability, and operations surround every request so a change can be gated and a failure can be reconstructed.
+
+### Request lifecycle
+
+![Lifecycle of one request through a production AI harness](diagrams/request-lifecycle.svg)
+
+One request proceeds through intake, context assembly, model turns, and a stop or return. Retries apply only to transient failures and stay inside a budget. A timeout on a side-effecting tool leaves the state unknown until it is reconciled. High-impact actions wait for approval bound to the exact payload. When the preferred path cannot finish inside policy, the harness degrades, hands off, or refuses, and labels the outcome. The loop rules are in sections 2.4 through 2.8. Unknown side effects are worked in section 9.4.
+
+### Control and data flow
+
+![Control, data, audit, and telemetry flow in a production AI harness](diagrams/control-and-data-flow.svg)
+
+Control stays in the harness: budgets, stop conditions, authorization, and approval. Data moves as authorized context, model proposals, tool results, and the user-visible answer. Retrieved documents and tool results re-enter as untrusted input. Audit records and telemetry leave every hop so operators can reconstruct versions, policy decisions, and side effects. Context rules are in section 3. Tool audit is in section 4.6. Traces and metrics are in section 6.1.
 
 ---
 
@@ -244,7 +269,7 @@ Most agent harnesses are a loop:
 5. Stop if the task is complete, the budget is exhausted, policy requires a handoff, or cancellation arrived.
 6. Otherwise return to step 1.
 
-Keep the loop in harness code. Do not encode the only copy of the stop condition in the system prompt. Prompts influence behavior. Code enforces it.
+Keep the loop in harness code. Do not encode the only copy of the stop condition in the system prompt. Prompts influence behavior. Code enforces it. The request lifecycle diagram in [End-to-end architecture](#end-to-end-architecture) shows this loop with retries, approval, and degradation.
 
 Separate **planning output** from **execution**. The model may propose a sequence. The harness executes one authorized step at a time, or executes a pre-approved plan whose steps are each checked before they run. A plan is not an authorization.
 
